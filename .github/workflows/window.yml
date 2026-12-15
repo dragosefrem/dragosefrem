@@ -13,12 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python3 render.py
       - name: Publish only changed artwork
         run: |
           set -eu
-          cp window.svg "$RUNNER_TEMP/window.svg"
+          mv window.svg "$RUNNER_TEMP/window.svg"
           if git ls-remote --exit-code origin refs/heads/window >/dev/null; then
             git fetch --depth=1 origin window
             git switch --detach FETCH_HEAD
