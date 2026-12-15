@@ -1,8 +1,3 @@
-<h1 align="center">Hi 👋, I'm Dragoș</h1>
-<h3 align="center">A student at Universitatea Politehnica Timișoara, where I am still learning new abilities.</h3>
+<img width="100%" src="https://raw.githubusercontent.com/dragosefrem/dragosefrem/window/window.svg" alt="A Yorkie on a windowsill overlooking the Bega and Timișoara Cathedral">
 
-### My work
-
-On this profile I keep personal or important projects I've worked on. I've organised my other repositories in organisations. As such, more of my projects can be viewed here:
-
-<p align="left"> <a href="https://github.com/efrem-upt" target="_blank" rel="noreferrer"> <img src="https://i.imgur.com/KutvJU2.png" alt="upt-projects" width="200" height="200"/> </a> <a href="https://github.com/efrem-hs" target="_blank" rel="noreferrer"> <img src="https://i.imgur.com/s0UdHUH.png" alt="cntlr-projects" width="200" height="200"/> </a> </p>
+💚 &nbsp; glad you stopped by. &nbsp; · &nbsp; [linkedin ↗](https://www.linkedin.com/in/dragosefrem/) &nbsp; · &nbsp; [weather ↗](https://open-meteo.com/)

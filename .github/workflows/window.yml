@@ -1,0 +1,32 @@
+name: Timișoara window
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency: timisoara-window
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 render.py
+      - name: Publish only changed artwork
+        run: |
+          set -eu
+          cp window.svg "$RUNNER_TEMP/window.svg"
+          if git ls-remote --exit-code origin refs/heads/window >/dev/null; then
+            git fetch --depth=1 origin window
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan window
+          fi
+          cp "$RUNNER_TEMP/window.svg" window.svg
+          git add window.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the Timișoara view'
+          git push origin HEAD:refs/heads/window
