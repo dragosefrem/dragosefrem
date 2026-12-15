@@ -18,15 +18,15 @@ jobs:
       - name: Publish only changed artwork
         run: |
           set -eu
-          mv window.svg "$RUNNER_TEMP/window.svg"
+          mv window.svg school.svg upt.svg "$RUNNER_TEMP/"
           if git ls-remote --exit-code origin refs/heads/window >/dev/null; then
             git fetch --depth=1 origin window
             git switch --detach FETCH_HEAD
           else
             git switch --orphan window
           fi
-          cp "$RUNNER_TEMP/window.svg" window.svg
-          git add window.svg
+          cp "$RUNNER_TEMP"/{window,school,upt}.svg .
+          git add window.svg school.svg upt.svg
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the Timișoara view'
           git push origin HEAD:refs/heads/window

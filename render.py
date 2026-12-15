@@ -46,3 +46,13 @@ if __name__=='__main__':
         print('Weather unavailable, using local clock')
         day,code=7<=now.hour<18,0
     Path('window.svg').write_text(draw(now.month,day,code))
+
+    # Use the same lighting decision as the panorama.
+    matrix = ('0.78 0 0 0 0  0 1.04 0 0 0  0.39 0 0.85 0 0  0 0 0 1 0'
+              if day else '1 0 0 0 0  0 0.87 0 0 0  0 0 0.78 0 0  0 0 0 1 0')
+    for icon in ('school','upt'):
+        data = base64.b64encode(Path(icon+'.png').read_bytes()).decode()
+        Path(icon+'.svg').write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="120" viewBox="0 0 180 120">'
+            f'<defs><filter id="light" color-interpolation-filters="sRGB"><feColorMatrix values="{matrix}"/></filter></defs>'
+            f'<image width="180" height="120" filter="url(#light)" xlink:href="data:image/png;base64,{data}"/></svg>')
